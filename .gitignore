@@ -1,0 +1,16 @@
+﻿node_modules/
+.dev.vars
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+migration-private/
+.DS_Store
+
+# Additional private files
+.dev.vars*
+.wrangler/
+*.pem
+*.key
+*.log

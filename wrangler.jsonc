@@ -1,0 +1,19 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "royaltys-empire",
+	"main": "./src/worker.js",
+	"compatibility_date": "2026-11-27",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": ["/api/*", "/dashboard.html", "/profile-setup.html"]
+	},
+	"d1_databases": [
+		{
+			"binding": "royaltys_empire_db",
+			"database_name": "royaltys-empire-db",
+			"database_id": "43e7d1aa-1c3b-4ad6-b848-d137a404ea4a"
+		}
+	]
+}
+

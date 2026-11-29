@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <title>Member Profile | ROYALTY'S EMPIRE</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --page: #090b10;
+      --panel: #13161e;
+      --panel-2: #101319;
+      --line: #252a34;
+      --muted: #9299a8;
+      --text: #f5f7fb;
+      --cyan: #36e5e8;
+      --cyan-soft: rgba(54,229,232,.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* NAVIGATION */
+
+    .topbar {
+      min-height: 82px;
+      padding: 0 3.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid #242832;
+      background: #0b0d12;
+    }
+
+    .brand {
+      color: #55d8e6;
+      font-family: Georgia, serif;
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(12px, 2.1vw, 38px);
+      flex-wrap: wrap;
+    }
+
+    .nav a,
+    .nav button {
+      color: #c9cbd2;
+      background: none;
+      border: 0;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 750;
+      padding: 10px 0;
+    }
+
+    .nav a:hover,
+    .nav button:hover,
+    .nav .active {
+      color: var(--cyan);
+    }
+
+    .logout {
+      border: 1px solid var(--cyan) !important;
+      border-radius: 13px;
+      padding: 13px 22px !important;
+      color: var(--cyan) !important;
+      background: var(--cyan-soft) !important;
+    }
+
+    /* MAIN LAYOUT */
+
+    .page {
+      max-width: 1800px;
+      margin: auto;
+      padding: 26px clamp(18px, 3.5vw, 64px) 55px;
+    }
+
+    .loading {
+      color: var(--muted);
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, .88fr) minmax(0, 1.35fr);
+      gap: clamp(24px, 3vw, 52px);
+      align-items: start;
+    }
+
+    /* COVER */
+
+    .cover-wrap {
+      position: relative;
+      min-height: 620px;
+      height: min(70vh, 760px);
+      overflow: hidden;
+      border: 1px solid #343a44;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #183e55, #111b2b 55%, #245c68);
+    }
+
+    .cover-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .cover-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0,0,0,.02) 45%,
+        rgba(0,0,0,.62)
+      );
+      pointer-events: none;
+    }
+
+    .cover-edit {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      z-index: 2;
+      padding: 14px 20px;
+      border: 1px solid #454b55;
+      border-radius: 15px;
+      background: rgba(15,18,24,.94);
+      color: white;
+      font-weight: 750;
+    }
+
+    .cover-edit:hover,
+    .small-action:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* MEMBER IDENTITY */
+
+    .right-column {
+      min-width: 0;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      min-height: 174px;
+      margin-bottom: 24px;
+    }
+
+    .avatar-frame {
+  width: 105px;
+  height: 105px;
+  flex: 0 0 105px;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    #32e9ef,
+    #226eaa,
+    #b8faff,
+    #32e9ef
+  );
+  box-shadow: 0 0 20px rgba(40,195,222,.16);
+}
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #0b1018;
+      background: #182431;
+    }
+
+    .identity-copy {
+      min-width: 0;
+    }
+
+    .identity h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3vw, 43px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: .5px;
+      overflow-wrap: anywhere;
+    }
+
+    .member-id {
+      color: #9ba9bc;
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .identity-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .small-action {
+      color: #c0c6d1;
+      background: #0d1016;
+      border: 1px solid #292e38;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    /* PROFILE TABS */
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      padding: 8px;
+      border: 1px solid #292e38;
+      background: #13161d;
+      border-radius: 19px;
+      margin-bottom: 26px;
+    }
+
+    .tab {
+      min-height: 48px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: #9ca3b1;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tab:hover {
+      color: white;
+    }
+
+    .tab.active {
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border-color: rgba(54,229,232,.42);
+    }
+
+    /* WALLET AND BANK */
+
+    .balance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .balance-card,
+    .stat-card,
+    .info-card,
+    .content-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 19px;
+    }
+
+    .balance-card {
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      padding: 24px;
+    }
+
+    .balance-icon {
+      width: 55px;
+      height: 55px;
+      flex: 0 0 55px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      font-size: 25px;
+    }
+
+    .card-label {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .balance-value {
+      color: var(--cyan);
+      font-size: clamp(24px, 2.2vw, 35px);
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .balance-note {
+      margin-top: 5px;
+      color: #717b8b;
+      font-size: 11px;
+    }
+
+    /* STATISTICS */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      padding: 23px 24px;
+      min-height: 112px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 28px;
+      margin-top: 8px;
+    }
+
+    /* AFFILIATION */
+
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 24px 28px;
+      min-height: 118px;
+      background: #101319;
+      border-style: dashed;
+    }
+
+    .info-icon {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 70px;
+      border-radius: 17px;
+      background: #1b202a;
+      font-size: 31px;
+    }
+
+    .info-card p {
+      margin: 0 0 8px;
+      color: #8ca9c9;
+      font-size: 13px;
+    }
+
+    .info-card h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    /* OTHER TABS */
+
+    .panel-title {
+      margin: 0 0 7px;
+      font-size: 25px;
+    }
+
+    .panel-subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .content-card {
+      padding: 26px;
+      min-height: 240px;
+    }
+
+    .empty-state {
+      border: 1px dashed #343b48;
+      border-radius: 15px;
+      padding: 30px 18px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* UPLOAD STATUS */
+
+    .upload-status {
+      display: none;
+      margin: 16px 0 0;
+      padding: 12px 15px;
+      border-radius: 11px;
+      background: #15232a;
+      color: #b8f7f5;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .upload-status.show {
+      display: block;
+    }
+
+    .upload-status.error {
+      background: #321c23;
+      color: #ffb7c1;
+    }
+
+    .upload-status.success {
+      background: #142b22;
+      color: #a8f0c6;
+    }
+
+    /* TABLET */
+
+    @media(max-width: 1100px) {
+      .topbar {
+        padding: 15px 22px;
+        align-items: flex-start;
+      }
+
+      .nav {
+        gap: 10px 18px;
+      }
+
+      .nav a,
+      .nav button {
+        font-size: 13px;
+      }
+
+      .profile-layout {
+        grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
+        gap: 22px;
+      }
+
+      .cover-wrap {
+        min-height: 540px;
+      }
+
+      .identity {
+        gap: 16px;
+      }
+
+      .avatar-frame {
+        width: 112px;
+        height: 112px;
+        flex-basis: 112px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 760px) {
+      .topbar {
+        display: block;
+      }
+
+      .brand {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 29px;
+      }
+
+      .nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 3px;
+      }
+
+      .nav a,
+      .nav button {
+        white-space: nowrap;
+      }
+
+      .page {
+        padding: 18px 14px 35px;
+      }
+
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-wrap {
+        min-height: 0;
+        height: 390px;
+      }
+
+      .identity {
+        min-height: 0;
+        margin: 4px 0 20px;
+      }
+
+      .tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .tab {
+        min-height: 43px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .cover-wrap {
+        height: 310px;
+        border-radius: 20px;
+      }
+
+      .identity {
+        gap: 13px;
+        align-items: flex-start;
+      }
+
+      .avatar-frame {
+        width: 86px;
+        height: 86px;
+        flex-basis: 86px;
+      }
+
+      .identity h1 {
+        font-size: 23px;
+      }
+
+      .member-id {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        overflow-wrap: anywhere;
+      }
+
+      .small-action {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .balance-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .balance-card {
+        min-height: 105px;
+        padding: 18px;
+      }
+
+      .stats-grid {
+        gap: 9px;
+      }
+
+      .stat-card {
+        min-height: 95px;
+        padding: 15px 12px;
+      }
+
+      .stat-card strong {
+        font-size: 22px;
+      }
+
+      .stat-card .card-label {
+        font-size: 12px;
+      }
+
+      .info-card {
+        padding: 17px;
+        gap: 14px;
+      }
+
+      .info-icon {
+        width: 54px;
+        height: 54px;
+        flex-basis: 54px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="topbar">
+
+    <div class="brand">ROYALTY'S EMPIRE</div>
+
+    <nav class="nav" aria-label="Member navigation">
+      <a href="/">Home</a>
+      <button class="active" type="button" data-tab="overview">Profile</button>
+      <button type="button" data-tab="wallet">Wallet</button>
+      <button type="button" data-tab="bank">Bank</button>
+      <button type="button" data-tab="inventory">Inventory</button>
+      <button type="button" data-tab="achievements">Achievements</button>
+      <button class="logout" id="logoutButton" type="button">Logout</button>
+    </nav>
+
+  </header>
+
+  <main class="page">
+
+    <div id="loadingMessage" class="loading">
+      Loading your profile...
+    </div>
+
+    <section id="memberDashboard" hidden>
+
+      <div class="profile-layout">
+
+        <!-- LEFT: PROFILE COVER -->
+        <div class="cover-wrap" id="profileCover">
+
+          <img
+            class="cover-image"
+            id="coverImage"
+            alt="Profile cover"
+            hidden
+          >
+
+          <div class="cover-shade"></div>
+
+          <input
+            type="file"
+            id="coverUpload"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+          >
+
+          <button
+            class="cover-edit"
+            id="coverButton"
+            type="button"
+          >
+            ⇧ &nbsp; Edit Cover
+          </button>
+
+        </div>
+
+        <!-- RIGHT: PROFILE INFORMATION -->
+        <div class="right-column">
+
+          <div class="identity">
+
+            <div class="avatar-frame">
+              <img
+                class="avatar"
+                id="profilePicture"
+                alt="Profile avatar"
+              >
+            </div>
+
+            <div class="identity-copy">
+
+              <h1 id="memberNickname">ROYALTY</h1>
+
+              <div class="member-id" id="memberId">
+                MEMBER
+              </div>
+
+              <div class="identity-actions">
+
+                <input
+                  type="file"
+                  id="pictureUpload"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                >
+
+                <button
+                  class="small-action"
+                  id="pictureButton"
+                  type="button"
+                >
+                  ♙ &nbsp; Avatar
+                </button>
+
+                <button
+                  class="small-action"
+                  id="frameButton"
+                  type="button"
+                >
+                  ▧ &nbsp; Frame
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- PROFILE TABS -->
+          <div class="tabs" role="tablist" aria-label="Profile sections">
+
+            <button class="tab active" type="button" data-tab="overview">
+              Overview
+            </button>
+
+            <button class="tab" type="button" data-tab="wallet">
+              Wallet
+            </button>
+
+            <button class="tab" type="button" data-tab="bank">
+              Bank
+            </button>
+
+            <button class="tab" type="button" data-tab="inventory">
+              Inventory
+            </button>
+
+            <button class="tab" type="button" data-tab="achievements">
+              Achievements
+            </button>
+
+          </div>
+
+          <div id="uploadStatus" class="upload-status" role="status"></div>
+
+          <!-- OVERVIEW -->
+          <section class="tab-panel" id="panel-overview">
+
+            <div class="balance-grid">
+
+              <article class="balance-card">
+
+                <div class="balance-icon">▣</div>
+
+                <div>
+                  <div class="card-label">Wallet</div>
+                  <div class="balance-value" id="walletBalance">—</div>
+                  <div class="balance-note">Virtual credits</div>
+                </div>
+
+              </article>
+
+              <article class="balance-card">
+
+                <div class="balance-icon">▤</div>
+
+                <div>
+                  <div class="card-label">Bank</div>
+                  <div class="balance-value" id="bankBalance">—</div>
+                  <div class="balance-note">Stored credits</div>
+                </div>
+
+              </article>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+              <article class="stat-card">
+                <div class="card-label">Level</div>
+                <strong id="memberLevel">1</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="card-label">XP</div>
+                <strong id="memberXP">0</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="card-label">Cards</div>
+                <strong id="memberCards">0</strong>
+              </article>
+
+            </div>
+
+            <!-- AFFILIATION -->
+            <article class="info-card">
+
+              <div class="info-icon">♢</div>
+
+              <div>
+                <p id="affiliationType">No Affiliation</p>
+                <h3 id="affiliationName">Lone Wolf</h3>
+              </div>
+
+            </article>
+
+          </section>
+
+          <!-- WALLET -->
+          <section class="tab-panel" id="panel-wallet" hidden>
+
+            <article class="content-card">
+
+              <h2 class="panel-title">Wallet</h2>
+
+              <p class="panel-subtitle">
+                Your spendable virtual credits and daily reward activity.
+              </p>
+
+              <div class="balance-value" id="walletBalanceDetail">—</div>
+
+              <div class="empty-state">
+                Wallet transactions and the WhatsApp
+                <strong>.daily</strong> reward history will appear here
+                once the shared economy system is connected.
+              </div>
+
+            </article>
+
+          </section>
+
+          <!-- BANK -->
+          <section class="tab-panel" id="panel-bank" hidden>
+
+            <article class="content-card">
+
+              <h2 class="panel-title">Bank</h2>
+
+              <p class="panel-subtitle">
+                Your stored virtual credits, kept separate from your wallet.
+              </p>
+
+              <div class="balance-value" id="bankBalanceDetail">—</div>
+
+              <div class="empty-state">
+                Your bank balance and deposit history will appear here
+                when the bank feature is connected.
+              </div>
+
+            </article>
+
+          </section>
+
+          <!-- INVENTORY -->
+          <section class="tab-panel" id="panel-inventory" hidden>
+
+            <article class="content-card">
+
+              <h2 class="panel-title">Inventory</h2>
+
+              <p class="panel-subtitle">
+                Items and collectibles belonging to your character.
+              </p>
+
+              <div class="empty-state">
+                Your inventory is waiting to be discovered.
+              </div>
+
+            </article>
+
+          </section>
+
+          <!-- ACHIEVEMENTS -->
+          <section class="tab-panel" id="panel-achievements" hidden>
+
+            <article class="content-card">
+
+              <h2 class="panel-title">Achievements</h2>
+
+              <p class="panel-subtitle">
+                Milestones earned throughout your journey in the Empire.
+              </p>
+
+              <div class="empty-state">
+                Your achievements will appear here as you progress.
+              </div>
+
+            </article>
+
+          </section>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const loadingMessage = $("loadingMessage");
+    const memberDashboard = $("memberDashboard");
+
+    const profilePicture = $("profilePicture");
+    const coverImage = $("coverImage");
+
+    const uploadStatus = $("uploadStatus");
+
+    const pictureUpload = $("pictureUpload");
+    const coverUpload = $("coverUpload");
+
+    const defaultAvatar =
+      "data:image/svg+xml," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="100%" height="100%" fill="#17232e"/><text x="50%" y="58%" text-anchor="middle" fill="#36e5e8" font-size="68" font-family="Arial">R</text></svg>'
+      );
+
+    // UPLOAD STATUS
+    function showUploadStatus(message, type = "") {
+      uploadStatus.textContent = message;
+
+      uploadStatus.className =
+        "upload-status show" + (type ? " " + type : "");
+    }
+
+    // SWITCH PROFILE TABS
+    function switchTab(tab) {
+
+      document.querySelectorAll("[data-tab]").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.tab === tab
+        );
+      });
+
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.hidden = panel.id !== "panel-" + tab;
+      });
+
+    }
+
+    document.querySelectorAll("[data-tab]").forEach(button => {
+      button.addEventListener("click", () => {
+        switchTab(button.dataset.tab);
+      });
+    });
+
+    // LOAD MEMBER
+    async function loadMember() {
+
+      try {
+
+        const response = await fetch("/api/me", {
+          credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          window.location.href = "/auth.html?mode=login";
+          return;
+        }
+
+        const member = data.member || data.user;
+
+        if (!member) {
+          throw new Error("Member information was not returned.");
+        }
+
+        $("memberNickname").textContent =
+          member.nickname || "Empire Member";
+
+        $("memberId").textContent =
+          member.phone || "MEMBER";
+
+        profilePicture.src =
+          member.profile_picture ||
+          member.profilePicture ||
+          defaultAvatar;
+
+        const cover =
+          member.profile_cover ||
+          member.profileCover;
+
+        if (cover) {
+          coverImage.src = cover;
+          coverImage.hidden = false;
+        }
+
+        // Wallet and bank values will be connected
+        // after their database features are implemented.
+
+        $("walletBalance").textContent = "—";
+        $("bankBalance").textContent = "—";
+
+        $("walletBalanceDetail").textContent = "—";
+        $("bankBalanceDetail").textContent = "—";
+
+        loadingMessage.hidden = true;
+        memberDashboard.hidden = false;
+
+      } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        loadingMessage.textContent =
+          "We couldn't load your profile. Please refresh the page.";
+
+      }
+
+    }
+
+    // OPEN IMAGE SELECTORS
+    $("pictureButton").addEventListener("click", () => {
+      pictureUpload.click();
+    });
+
+    $("coverButton").addEventListener("click", () => {
+      coverUpload.click();
+    });
+
+    $("frameButton").addEventListener("click", () => {
+      showUploadStatus(
+        "Profile frames will be available when the customization feature is added."
+      );
+    });
+
+    // SELECT AND PREVIEW PROFILE IMAGES
+    async function handleImageSelection(input, fieldName) {
+
+      const file = input.files && input.files[0];
+
+      if (!file) return;
+
+      const allowed = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (!allowed.includes(file.type)) {
+
+        showUploadStatus(
+          "Choose a JPG, PNG or WEBP image.",
+          "error"
+        );
+
+        input.value = "";
+        return;
+
+      }
+
+      if (file.size > 3 * 1024 * 1024) {
+
+        showUploadStatus(
+          "Your image must not exceed 3MB.",
+          "error"
+        );
+
+        input.value = "";
+        return;
+
+      }
+
+      const previewUrl = URL.createObjectURL(file);
+
+      if (fieldName === "profilePicture") {
+
+        profilePicture.src = previewUrl;
+
+      } else {
+
+        coverImage.src = previewUrl;
+        coverImage.hidden = false;
+
+      }
+
+      const formData = new FormData();
+
+      formData.append(fieldName, file);
+
+      showUploadStatus(
+        "Preview updated. Checking cloud storage..."
+      );
+
+      try {
+
+        const response = await fetch("/api/profile-setup", {
+          method: "POST",
+          credentials: "same-origin",
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+          showUploadStatus(
+            "Your preview is visible, but permanent photo saving is not available yet. Cloud image storage still needs to be connected.",
+            "error"
+          );
+
+          return;
+
+        }
+
+        const updated = result.member || {};
+
+        if (
+          fieldName === "profilePicture" &&
+          updated.profile_picture
+        ) {
+
+          profilePicture.src = updated.profile_picture;
+
+        }
+
+        if (
+          fieldName === "profileCover" &&
+          updated.profile_cover
+        ) {
+
+          coverImage.src = updated.profile_cover;
+
+        }
+
+        showUploadStatus(
+          "Your profile image has been saved.",
+          "success"
+        );
+
+      } catch (error) {
+
+        console.error("Image upload error:", error);
+
+        showUploadStatus(
+          "Preview updated, but the image could not be saved to cloud storage yet.",
+          "error"
+        );
+
+      } finally {
+
+        input.value = "";
+
+      }
+
+    }
+
+    pictureUpload.addEventListener("change", () => {
+      handleImageSelection(pictureUpload, "profilePicture");
+    });
+
+    coverUpload.addEventListener("change", () => {
+      handleImageSelection(coverUpload, "profileCover");
+    });
+
+    // LOG OUT
+    $("logoutButton").addEventListener("click", async () => {
+
+      const button = $("logoutButton");
+
+      button.disabled = true;
+      button.textContent = "Logging out...";
+
+      try {
+
+        const response = await fetch("/api/logout", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+          throw new Error("Logout failed.");
+        }
+
+        window.location.href = "/auth.html?mode=login";
+
+      } catch (error) {
+
+        console.error("Logout error:", error);
+
+        button.disabled = false;
+        button.textContent = "Logout";
+
+        alert("Unable to log out. Please try again.");
+
+      }
+
+    });
+
+    // START DASHBOARD
+    loadMember();
+
+  </script>
+
+</body>
+</html>

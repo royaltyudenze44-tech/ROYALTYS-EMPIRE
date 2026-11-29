@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+
+  <title>Member Access | ROYALTY'S EMPIRE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: #050914;
+      color: #f4f7ff;
+    }
+
+    .auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 6%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 8, 18, 0.88),
+            rgba(3, 8, 18, 0.58),
+            rgba(3, 8, 18, 0.82)
+        ),
+        url("/images/login-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+    .auth-page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(120, 190, 255, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 190, 255, .08) 1px, transparent 1px);
+      background-size: 65px 65px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    .auth-page::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgba(73, 175, 255, .12);
+      border-radius: 50%;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      box-shadow:
+        0 0 0 45px rgba(73, 175, 255, .025),
+        0 0 0 100px rgba(73, 175, 255, .02),
+        0 0 100px rgba(0, 130, 255, .12);
+      pointer-events: none;
+    }
+
+    .auth-atmosphere {
+      position: absolute;
+      z-index: -1;
+      left: -100px;
+      bottom: -210px;
+      width: 850px;
+      height: 330px;
+      border-radius: 50%;
+      background: rgba(0, 118, 210, .12);
+      filter: blur(65px);
+      pointer-events: none;
+    }
+
+    /* LEFT WELCOME AREA */
+
+    .auth-intro {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      padding: 30px 0;
+    }
+
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 75px;
+      color: #f5f7ff;
+      text-decoration: none;
+      font-family: Cinzel, serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .auth-brand img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(35, 168, 255, .45));
+    }
+
+    .auth-brand span {
+      color: #38baff;
+    }
+
+    .auth-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #64c9ff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+    }
+
+    .auth-eyebrow::before {
+      content: "";
+      width: 35px;
+      height: 1px;
+      background: #42bfff;
+    }
+
+    .auth-intro h1 {
+      margin: 0;
+      font-family: Cinzel, serif;
+      font-size: clamp(42px, 5.5vw, 76px);
+      line-height: 1.13;
+      letter-spacing: -1px;
+      font-weight: 700;
+    }
+
+    .auth-intro h1 span {
+      display: block;
+      color: #42bfff;
+      text-shadow: 0 0 35px rgba(38, 160, 255, .2);
+    }
+
+    .auth-intro-description {
+      max-width: 520px;
+      margin-top: 27px;
+      color: #a7b7d0;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .auth-divider {
+      width: 75px;
+      height: 2px;
+      margin: 34px 0;
+      background: linear-gradient(90deg, #36bfff, transparent);
+    }
+
+    .auth-quote {
+      color: #d6e5f7;
+      font-family: Cinzel, serif;
+      font-size: 15px;
+      letter-spacing: 2px;
+      line-height: 1.8;
+    }
+
+    .auth-bottom-label {
+      margin-top: 70px;
+      color: #657d9c;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    /* RIGHT LOGIN PANEL */
+
+    .auth-panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 490px;
+      justify-self: end;
+    }
+
+    .auth-card {
+      position: relative;
+      padding: 40px;
+      overflow: hidden;
+      border: 1px solid rgba(105, 185, 255, .22);
+      border-radius: 18px;
+      background: linear-gradient(
+        145deg,
+        rgba(16, 29, 52, .94),
+        rgba(7, 14, 29, .97)
+      );
+      box-shadow:
+        0 30px 100px rgba(0, 0, 0, .5),
+        inset 0 1px rgba(255, 255, 255, .045);
+      backdrop-filter: blur(22px);
+    }
+
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #37bfff, #6b8aff, transparent);
+    }
+
+    .auth-card-heading {
+      margin-bottom: 30px;
+    }
+
+    .auth-card-tag {
+      color: #42bfff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 13px;
+    }
+
+    .auth-card h2 {
+      margin: 0;
+      font-family: Orbitron, sans-serif;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .auth-subtitle {
+      color: #91a2bd;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 11px 0 0;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 7px;
+      padding: 5px;
+      margin-bottom: 25px;
+      background: rgba(3, 9, 21, .7);
+      border: 1px solid rgba(120, 160, 220, .12);
+      border-radius: 9px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 13px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: #8fa2bf;
+      cursor: pointer;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: .25s ease;
+    }
+
+    .auth-tab:hover {
+      color: white;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(110deg, #1267d8, #168fdb);
+      color: white;
+      border-color: rgba(87, 186, 255, .6);
+      box-shadow: 0 5px 20px rgba(0, 119, 255, .2);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+      animation: authFade .3s ease;
+    }
+
+    @keyframes authFade {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .auth-field {
+      margin-bottom: 19px;
+    }
+
+    .auth-field label {
+      display: block;
+      margin-bottom: 9px;
+      color: #dceaff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .auth-field input {
+      display: block;
+      width: 100%;
+      padding: 15px 15px;
+      border: 1px solid rgba(123, 164, 215, .2);
+      border-radius: 7px;
+      outline: none;
+      background: rgba(3, 9, 21, .75);
+      color: white;
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      transition: .25s ease;
+    }
+
+    .auth-field input::placeholder {
+      color: #526783;
+    }
+
+    .auth-field input:focus {
+      border-color: #36bfff;
+      box-shadow: 0 0 0 3px rgba(54, 191, 255, .1);
+      background: rgba(5, 15, 31, .95);
+    }
+
+    .auth-hint {
+      color: #7186a5;
+      font-size: 10px;
+      margin-top: 8px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 9px;
+      border: 1px solid rgba(110, 207, 255, .45);
+      border-radius: 7px;
+      background: linear-gradient(105deg, #1267d8, #16a7e9);
+      color: white;
+      font-family: Orbitron, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 113, 220, .2);
+      transition: .25s ease;
+    }
+
+    .auth-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 145, 255, .3);
+      filter: brightness(1.12);
+    }
+
+    .auth-submit:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .auth-message {
+      display: none;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 7px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .auth-message.show {
+      display: block;
+    }
+
+    .auth-message.error {
+      color: #ffb3b3;
+      background: rgba(255, 50, 70, .1);
+      border: 1px solid rgba(255, 70, 90, .3);
+    }
+
+    .auth-message.success {
+      color: #a5ffd1;
+      background: rgba(30, 200, 120, .1);
+      border: 1px solid rgba(30, 200, 120, .3);
+    }
+
+    .auth-back {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #66c8ff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: .2s ease;
+    }
+
+    .auth-back:hover {
+      color: white;
+    }
+
+    .auth-card-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(130, 170, 220, .12);
+      color: #60738f;
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
+      .auth-page {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 35px 6%;
+      }
+
+      .auth-intro {
+        max-width: 650px;
+        padding: 0;
+      }
+
+      .auth-brand {
+        margin-bottom: 35px;
+      }
+
+      .auth-intro h1 {
+        font-size: clamp(39px, 8vw, 60px);
+      }
+
+      .auth-bottom-label {
+        margin-top: 25px;
+      }
+
+      .auth-panel {
+        justify-self: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .auth-page {
+        padding: 25px 16px 35px;
+      }
+
+      .auth-brand {
+        font-size: 18px;
+        margin-bottom: 35px;
+      }
+
+      .auth-brand img {
+        width: 45px;
+        height: 45px;
+      }
+
+      .auth-intro h1 {
+        font-size: 37px;
+      }
+
+      .auth-intro-description {
+        font-size: 13px;
+      }
+
+      .auth-card {
+        padding: 28px 21px;
+      }
+
+      .auth-card h2 {
+        font-size: 20px;
+      }
+
+      .auth-quote {
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    @media (max-width: 650px) {
+    .auth-page {
+        background-attachment: scroll;
+        background-position: center;
+        padding: 35px 5%;
+    }
+}
+
+/* =========================================
+   ROYALTY'S EMPIRE — RESPONSIVE AUTH LAYOUT
+   ========================================= */
+
+.auth-page {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 490px);
+    align-items: center;
+    gap: clamp(35px, 6vw, 100px);
+    width: 100%;
+    min-height: 100vh;
+    padding: 55px clamp(25px, 6vw, 100px);
+    overflow: hidden;
+}
+
+.auth-page::before,
+.auth-page::after,
+.auth-atmosphere {
+    z-index: 0;
+}
+
+.auth-intro,
+.auth-panel {
+    position: relative;
+    z-index: 2;
+}
+
+.auth-intro {
+    width: 100%;
+    max-width: 650px;
+}
+
+.auth-panel {
+    width: 100%;
+    max-width: 490px;
+    justify-self: end;
+}
+
+.auth-card {
+    width: 100%;
+}
+
+/* TABLETS */
+
+@media (max-width: 950px) {
+    .auth-page {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 30px;
+        padding: 40px 6%;
+    }
+
+    .auth-intro {
+        max-width: 650px;
+        text-align: center;
+    }
+
+    .auth-brand {
+        margin-bottom: 28px;
+    }
+
+    .auth-eyebrow {
+        justify-content: center;
+    }
+
+    .auth-intro h1 {
+        font-size: clamp(38px, 7vw, 58px);
+    }
+
+    .auth-intro-description {
+        margin: 18px auto 0;
+    }
+
+    .auth-divider {
+        margin: 22px auto;
+    }
+
+    .auth-bottom-label {
+        margin-top: 22px;
+    }
+
+    .auth-panel {
+        max-width: 520px;
+        justify-self: center;
+    }
+}
+
+/* PHONES */
+
+@media (max-width: 600px) {
+    html,
+    body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+    }
+
+    .auth-page {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 22px;
+
+        min-height: 100svh;
+        padding: 25px 16px 35px;
+
+        background-attachment: scroll;
+        background-position: center;
+    }
+
+    .auth-intro {
+        width: 100%;
+        max-width: 480px;
+        padding: 0;
+        text-align: center;
+    }
+
+    .auth-brand {
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        margin-bottom: 22px;
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .auth-brand img {
+        width: 39px;
+        height: 39px;
+    }
+
+    .auth-eyebrow {
+        justify-content: center;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-bottom: 12px;
+    }
+
+    .auth-eyebrow::before {
+        width: 22px;
+    }
+
+    .auth-intro h1 {
+        font-size: clamp(29px, 8vw, 39px);
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+    }
+
+    .auth-intro-description {
+        max-width: 420px;
+        margin: 12px auto 0;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .auth-divider,
+    .auth-quote,
+    .auth-bottom-label {
+        display: none;
+    }
+
+    .auth-panel {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .auth-card-heading {
+        margin-bottom: 22px;
+    }
+
+    .auth-card-tag {
+        font-size: 9px;
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+
+    .auth-card h2 {
+        font-size: 21px;
+    }
+
+    .auth-subtitle {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .auth-tabs {
+        margin-bottom: 23px;
+        gap: 8px;
+    }
+
+    .auth-tab {
+        min-height: 45px;
+        padding: 12px 8px;
+        font-size: 10px;
+    }
+
+    .auth-field {
+        margin-bottom: 19px;
+    }
+
+    .auth-field label {
+        font-size: 10px;
+        margin-bottom: 9px;
+    }
+
+    .auth-field input {
+        width: 100%;
+        min-height: 51px;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .auth-hint {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .auth-submit {
+        min-height: 52px;
+        margin-top: 5px;
+        font-size: 10px;
+    }
+
+    .auth-message {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .auth-back {
+        margin-top: 22px;
+        font-size: 10px;
+    }
+
+    .auth-card-footer {
+        margin-top: 22px;
+        padding-top: 16px;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 360px) {
+    .auth-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .auth-card {
+        padding: 22px 16px;
+    }
+
+    .auth-intro h1 {
+        font-size: 29px;
+    }
+
+    .auth-brand {
+        font-size: 14px;
+    }
+}
+/* =========================================
+   ROYALTY'S EMPIRE — AUTOMATIC RESPONSIVE AUTH
+   ========================================= */
+
+.auth-page {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 490px);
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(30px, 6vw, 85px);
+    min-height: 100vh;
+    padding: 50px clamp(20px, 6vw, 90px);
+    overflow-x: hidden;
+}
+
+.auth-intro,
+.auth-panel {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.auth-panel {
+    width: 100%;
+    max-width: 490px;
+    justify-self: end;
+}
+
+.auth-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* TABLETS */
+@media (max-width: 950px) {
+    .auth-page {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 30px;
+        padding: 35px 5%;
+    }
+
+    .auth-intro {
+        width: 100%;
+        max-width: 650px;
+        text-align: center;
+    }
+
+    .auth-brand {
+        margin-bottom: 25px;
+    }
+
+    .auth-intro-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .auth-divider {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .auth-panel {
+        justify-self: center;
+        max-width: 520px;
+    }
+}
+
+/* PHONES */
+@media (max-width: 600px) {
+    .auth-page {
+        min-height: 100svh;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 24px 15px 35px;
+        background-attachment: scroll;
+        background-position: center;
+    }
+
+    .auth-intro {
+        width: 100%;
+        padding: 0;
+        text-align: center;
+    }
+
+    .auth-brand {
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 17px;
+    }
+
+    .auth-brand img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .auth-eyebrow {
+        justify-content: center;
+        font-size: 10px;
+        margin-bottom: 10px;
+    }
+
+    .auth-intro h1 {
+        font-size: clamp(28px, 8vw, 36px);
+        line-height: 1.12;
+        margin: 0 auto;
+    }
+
+    .auth-intro-description {
+        max-width: 370px;
+        margin: 12px auto 0;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .auth-divider,
+    .auth-quote,
+    .auth-bottom-label {
+        display: none;
+    }
+
+    .auth-panel {
+        width: 100%;
+        max-width: 480px;
+        justify-self: center;
+    }
+
+    .auth-card {
+        padding: 25px 19px;
+        border-radius: 18px;
+    }
+
+    .auth-card h2 {
+        font-size: 21px;
+    }
+
+    .auth-card input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        min-height: 50px;
+        font-size: 16px;
+    }
+
+    .auth-submit {
+        width: 100%;
+        min-height: 49px;
+    }
+
+    .auth-tabs {
+        width: 100%;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media (max-width: 380px) {
+    .auth-page {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .auth-card {
+        padding: 22px 15px;
+    }
+
+    .auth-intro h1 {
+        font-size: 29px;
+    }
+
+    .auth-intro-description {
+        font-size: 11px;
+    }
+}
+  </style>
+</head>
+
+<body>
+  <main class="auth-page">
+    <div class="auth-atmosphere"></div>
+
+    <section class="auth-intro">
+      <a href="/" class="auth-brand">
+        <img src="/images/royalty-emblem-blue.png" alt="">
+        <div>ROYALTY'S <span>EMPIRE</span></div>
+      </a>
+
+      <p class="auth-eyebrow">BEYOND THE HORIZON</p>
+
+      <h1>
+        THE SEA IS CALLING.
+        <span>ANSWER IT.</span>
+      </h1>
+
+      <p class="auth-intro-description">
+        A world of endless oceans, forgotten mysteries and legendary
+        ambitions awaits. Choose your path, find your place and become
+        part of a story that stretches beyond the horizon.
+      </p>
+
+      <div class="auth-divider"></div>
+
+      <p class="auth-quote">
+        YOUR JOURNEY. YOUR CREW.<br>
+        YOUR LEGEND.
+      </p>
+
+      <p class="auth-bottom-label">
+        ROYALTY'S EMPIRE &nbsp; / &nbsp; THE GREAT PIRATE ERA
+      </p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+
+        <div class="auth-card-heading">
+          <p class="auth-card-tag">YOUR ADVENTURE STARTS HERE</p>
+          <h2>MEMBER ACCESS</h2>
+          <p class="auth-subtitle">
+            Sign in to continue your journey or create an account
+            and claim your place in the Empire.
+          </p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="loginTab" type="button">
+            LOG IN
+          </button>
+
+          <button class="auth-tab" id="registerTab" type="button">
+            REGISTER
+          </button>
+        </div>
+
+        <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
+
+        <!-- LOGIN -->
+        <form id="loginForm" class="auth-form active">
+
+          <div class="auth-field">
+            <label for="loginPhone">PHONE NUMBER</label>
+            <input
+              id="loginPhone"
+              name="phone"
+              type="tel"
+              placeholder="Enter your phone number"
+              autocomplete="tel"
+              required
+            >
+          </div>
+
+          <div class="auth-field">
+            <label for="loginPassword">PASSWORD</label>
+            <input
+              id="loginPassword"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <button class="auth-submit" type="submit">
+            ENTER THE EMPIRE ↗
+          </button>
+
+        </form>
+
+        <!-- REGISTRATION -->
+        <form id="registerForm" class="auth-form">
+
+          <div class="auth-field">
+            <label for="registerPhone">PHONE NUMBER</label>
+            <input
+              id="registerPhone"
+              name="phone"
+              type="tel"
+              placeholder="Enter your phone number"
+              autocomplete="tel"
+              required
+            >
+          </div>
+
+          <div class="auth-field">
+            <label for="registerPassword">PASSWORD</label>
+            <input
+              id="registerPassword"
+              name="password"
+              type="password"
+              minlength="8"
+              maxlength="72"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              required
+            >
+
+            <p class="auth-hint">
+              Your password must contain at least 8 characters.
+            </p>
+          </div>
+
+          <div class="auth-field">
+            <label for="confirmPassword">CONFIRM PASSWORD</label>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              minlength="8"
+              maxlength="72"
+              placeholder="Enter your password again"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+          <div class="auth-field">
+            <label for="nickname">YOUR EMPIRE NAME</label>
+            <input
+              id="nickname"
+              name="nickname"
+              type="text"
+              minlength="2"
+              maxlength="24"
+              placeholder="Choose your nickname"
+              autocomplete="nickname"
+              required
+            >
+          </div>
+
+          <button class="auth-submit" type="submit">
+            CREATE MY ACCOUNT ↗
+          </button>
+
+        </form>
+
+        <a href="/" class="auth-back">
+          ← RETURN TO THE EMPIRE
+        </a>
+
+        <div class="auth-card-footer">
+          ONE WORLD. COUNTLESS DESTINIES.
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="/auth.js"></script>
+</body>
+</html>

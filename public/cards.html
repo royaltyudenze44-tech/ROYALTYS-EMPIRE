@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+  <title>Anime Cards | REN EMPIRE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .collection-page {
+      min-height: 100vh;
+      padding: 120px 7% 80px;
+      background: #070914;
+      color: #fff;
+    }
+
+    .collection-header {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .collection-header h1 {
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin: 15px 0;
+    }
+
+    .collection-header h1 span {
+      color: #a78bfa;
+    }
+
+    .collection-header p {
+      color: #a5a8bd;
+    }
+
+    .collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 190px));
+  justify-content: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+    .anime-card {
+      overflow: hidden;
+      border: 1px solid rgba(167, 139, 250, .25);
+      border-radius: 16px;
+      background: #101326;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .anime-card:hover {
+      transform: translateY(-8px);
+      border-color: #a78bfa;
+    }
+
+    .anime-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #191b30;
+}
+
+    .card-details {
+      padding: 18px;
+    }
+
+    .card-tier {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(167, 139, 250, .15);
+      color: #c4b5fd;
+      font: 700 11px Orbitron, sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .card-details h2 {
+      margin: 13px 0 5px;
+      font-family: Orbitron, sans-serif;
+      font-size: 17px;
+    }
+
+    .card-details p {
+      margin: 0;
+      color: #a5a8bd;
+      font-size: 13px;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-bottom: 35px;
+      color: #c4b5fd;
+      text-decoration: none;
+    }
+    /* Compact overall page layout */
+body {
+  margin: 0;
+}
+
+.collection-page {
+  padding: 15px 20px 25px;
+}
+
+/* Back to Ren Empire link */
+.back-home {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+}
+
+/* Collection heading */
+.collection-header {
+  margin-top: 5px;
+  margin-bottom: 18px;
+  padding: 10px 0;
+}
+.tier-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 15px auto 20px;
+}
+
+.tier-filter label {
+  color: #c9a7ff;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.tier-filter select {
+  background: #191b30;
+  color: white;
+  border: 1px solid #8b5cf6;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  outline: none;
+}
+  </style>
+</head>
+
+<body>
+  <main class="collection-page">
+    <a href="index.html" class="back-home">← BACK TO REN EMPIRE</a>
+
+    <header class="collection-header">
+      <p class="section-tag">THE REN EMPIRE COLLECTION</p>
+      <h1>ANIME <span>CARDS</span></h1>
+      <p>Discover characters. Build your collection. Claim your legacy.</p>
+    </header>
+<div class="tier-filter">
+  <label for="tierSelect">FILTER BY TIER:</label>
+  <select id="tierSelect">
+    <option value="all">ALL TIERS</option>
+    <option value="1">TIER 1</option>
+    <option value="2">TIER 2</option>
+    <option value="3">TIER 3</option>
+    <option value="4">TIER 4</option>
+    <option value="5">TIER 5</option>
+    <option value="6">TIER 6</option>
+  </select>
+</div>
+    <section class="collection-grid">
+
+      <article class="anime-card">
+        <img src="images/lauma.png" alt="Lauma character card">
+        <div class="card-details">
+          <span class="card-tier">TIER 5</span>
+          <h2>LAUMA</h2>
+          <p>Genshin Impact</p>
+        </div>
+      </article>
+
+      <article class="anime-card">
+  <img src="images/delta.png" alt="Delta character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>DELTA</h2>
+    <p>The Eminence in Shadow</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/kumoko.png" alt="Kumoko character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>KUMOKO</h2>
+    <p>So I'm a Spider, So What?</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/ken-takakura.png" alt="Ken Takakura character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>KEN TAKAKURA</h2>
+    <p>Dandadan</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/lord-grim.png" alt="Lord Grim character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>LORD GRIM</h2>
+    <p>The King's Avatar</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/sinon.png" alt="Sinon character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>SINON</h2>
+    <p>Sword Art Online</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/mitsuki-aya.png" alt="Mitsuki and Aya character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>MITSUKI & AYA</h2>
+    <p>She Wasn't a Guy</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/nino-nakano.png" alt="Nino Nakano character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>NINO NAKANO</h2>
+    <p>The Quintessential Quintuplets</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/milo-nekoyanagi.png" alt="Milo Nekoyanagi character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>MILO NEKOYANAGI</h2>
+    <p>Sabikui Bisco</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/shiki-ichinose.png" alt="Shiki Ichinose character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>SHIKI ICHINOSE</h2>
+    <p>Tougen Anki</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/rangiku-matsumoto.png" alt="Rangiku Matsumoto character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>RANGIKU MATSUMOTO</h2>
+    <p>Bleach</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/elizabeth-leiston.png" alt="Elizabeth Leiston character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>ELIZABETH LEISTON</h2>
+    <p>Buchigire Reijou</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/tien-shinhan.png" alt="Tien Shinhan character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 4</span>
+    <h2>TIEN SHINHAN</h2>
+    <p>Dragon Ball</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/krillin.png" alt="Krillin character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 4</span>
+    <h2>KRILLIN</h2>
+    <p>Dragon Ball</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/raditz.png" alt="Raditz character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 4</span>
+    <h2>RADITZ</h2>
+    <p>Dragon Ball</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/kefla.png" alt="Kefla character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 4</span>
+    <h2>KEFLA</h2>
+    <p>Dragon Ball</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/nappa.png" alt="Nappa character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 4</span>
+    <h2>NAPPA</h2>
+    <p>Dragon Ball</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/yajirobe.png" alt="Yajirobe character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 4</span>
+    <h2>YAJIROBE</h2>
+    <p>Dragon Ball</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/pikkon.png" alt="Pikkon character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 4</span>
+    <h2>PIKKON</h2>
+    <p>Dragon Ball</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/cc-goku.png" alt="CC Goku character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>CC GOKU</h2>
+    <p>Super Dragon Ball Heroes</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/boa-hancock.png" alt="Boa Hancock character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>BOA HANCOCK</h2>
+    <p>One Piece</p>
+  </div>
+</article>
+
+<article class="anime-card">
+  <img src="images/nami.png" alt="Nami character card">
+  <div class="card-details">
+    <span class="card-tier">TIER 5</span>
+    <h2>NAMI</h2>
+    <p>One Piece</p>
+  </div>
+</article>
+
+
+    </section>
+  </main>
+  <script>
+  const tierSelect = document.getElementById("tierSelect");
+  const cards = document.querySelectorAll(".anime-card");
+
+  tierSelect.addEventListener("change", function () {
+    const selectedTier = this.value;
+
+    cards.forEach(card => {
+      const tier = card.querySelector(".card-tier").textContent
+        .replace("TIER", "")
+        .trim();
+
+      card.style.display =
+        selectedTier === "all" || tier === selectedTier
+          ? ""
+          : "none";
+    });
+  });
+</script>
+</body>
+</html>

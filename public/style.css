@@ -1,0 +1,2040 @@
+﻿
+/* =========================================
+   REN EMPIRE â€” MAIN STYLESHEET
+   ========================================= */
+
+:root {
+  --bg: #080d13;
+  --panel: #101722;
+  --blue: #398cff;
+  --cyan: #42e9f2;
+  --text: #f5f7fb;
+  --muted: #a0a9b8;
+  --border: rgba(120, 190, 220, 0.18);
+  --font-heading: "Orbitron", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* =========================================
+   GLOBAL RESET
+   ========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--cyan);
+  color: #071016;
+}
+
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.navbar {
+  min-height: 76px;
+  padding: 0 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  background: rgba(9, 12, 17, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+}
+
+.logo-highlight {
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(66, 233, 242, 0.55);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  position: relative;
+
+  color: #c2cbd8;
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cyan);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-btn,
+.join-btn {
+  padding: 11px 18px;
+
+  border: 1px solid var(--border);
+  border-radius: 5px;
+
+  color: var(--text);
+  background: transparent;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  transition: 0.3s ease;
+}
+
+.login-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.join-btn {
+  background: linear-gradient(120deg, #164b55, #173b73);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.join-btn:hover {
+  background: var(--cyan);
+  color: #071016;
+  box-shadow: 0 0 25px rgba(66, 233, 242, 0.25);
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+
+.hero {
+  min-height: 580px;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  padding: 75px 6%;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 76% 50%,
+      rgba(18, 60, 83, 0.6),
+      transparent 55%
+    ),
+    linear-gradient(
+      110deg,
+      #080d13,
+      #0a1820 65%,
+      #102536
+    );
+}
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      rgba(66, 233, 242, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(66, 233, 242, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-glow {
+  position: absolute;
+
+  width: 400px;
+  height: 400px;
+
+  right: 15%;
+  top: 10%;
+
+  border-radius: 50%;
+
+  background: rgba(35, 164, 220, 0.15);
+  filter: blur(100px);
+
+  pointer-events: none;
+}
+
+.hero-content {
+  width: 55%;
+  max-width: 700px;
+
+  position: relative;
+  z-index: 4;
+}
+
+.hero-eyebrow {
+  color: var(--cyan);
+
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+
+  font-size: clamp(42px, 5.5vw, 76px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  display: block;
+
+  color: white;
+
+  -webkit-text-stroke: 0;
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.hero-description {
+  max-width: 490px;
+
+  margin-top: 22px;
+
+  color: #a8b3c3;
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.hero-description strong {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+
+  margin-top: 30px;
+}
+
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  padding: 15px 22px;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  transition: 0.3s ease;
+}
+
+.primary-btn {
+  color: white;
+
+  background: linear-gradient(
+    120deg,
+    #174b55,
+    #2450bd
+  );
+
+  border: 1px solid var(--cyan);
+
+  box-shadow: 0 5px 25px rgba(66, 233, 242, 0.12);
+}
+
+.primary-btn:hover {
+  background: var(--cyan);
+  color: #071016;
+
+  box-shadow: 0 0 25px rgba(66, 233, 242, 0.3);
+
+  transform: translateY(-3px);
+}
+
+.primary-btn span {
+  font-size: 16px;
+}
+
+.secondary-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+.secondary-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+
+  transform: translateY(-3px);
+}
+
+
+/* =========================================
+   RIMURU AND BACKGROUND ARTWORK
+   ========================================= */
+
+.hero-character {
+  position: absolute;
+
+  right: 0;
+  top: 0;
+
+  width: 68%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  z-index: 2;
+  pointer-events: none;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 10%,
+    rgba(0, 0, 0, 0.6) 23%,
+    black 38%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 10%,
+    rgba(0, 0, 0, 0.6) 23%,
+    black 38%
+  );
+}
+
+.character-background {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  z-index: -2;
+
+  opacity: 0.85;
+
+  filter: brightness(0.8) saturate(1.2);
+}
+
+.character-shade {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(7, 12, 17, 0.65),
+    rgba(7, 12, 17, 0.12) 50%,
+    transparent
+  );
+}
+
+.character-aura {
+  position: absolute;
+
+  width: 60%;
+  height: 75%;
+
+  border-radius: 50%;
+
+  background: rgba(38, 168, 220, 0.16);
+
+  filter: blur(75px);
+
+  z-index: 0;
+
+  animation: auraPulse 4s ease-in-out infinite;
+}
+
+.rimuru-image {
+  position: relative;
+
+  z-index: 2;
+
+  width: 200;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter:
+    drop-shadow(0 0 25px rgba(40, 130, 255, 0.45))
+    drop-shadow(0 0 50px rgba(86, 228, 255, 0.2));
+
+  animation: rimuruFloat 5s ease-in-out infinite;
+
+  top: 25px;
+}
+
+.character-caption {
+  position: absolute;
+
+  bottom: 16px;
+  right: 25px;
+
+  z-index: 3;
+
+  color: var(--cyan);
+
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes rimuruFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes auraPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+
+/* =========================================
+   FEATURES SECTION
+   ========================================= */
+
+.section {
+  padding: 90px 7%;
+}
+
+.features {
+  background: #090d16;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-tag {
+  color: var(--cyan);
+
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+
+  margin-bottom: 14px;
+}
+
+.section-heading h2,
+.about h2 {
+  font-family: var(--font-heading);
+
+  font-size: clamp(22px, 3.5vw, 36px);
+  line-height: 1.5;
+}
+
+.section-heading h2 span,
+.about h2 span {
+  color: var(--cyan);
+}
+
+.section-heading > p:last-child {
+  color: var(--muted);
+
+  font-size: 13px;
+
+  margin-top: 12px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature-card {
+  min-height: 235px;
+
+  position: relative;
+
+  padding: 27px 22px;
+
+  background: linear-gradient(
+    145deg,
+    #111a29,
+    #0b1020
+  );
+
+  border: 1px solid var(--border);
+
+  transition: 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+
+  border-color: var(--cyan);
+
+  box-shadow: 0 15px 40px rgba(0, 85, 255, 0.1);
+}
+
+.feature-icon {
+  color: var(--cyan);
+
+  font-size: 30px;
+
+  margin-bottom: 20px;
+}
+
+.feature-number {
+  position: absolute;
+
+  right: 20px;
+  top: 20px;
+
+  color: #46516d;
+
+  font-size: 11px;
+}
+
+.feature-card h3 {
+  font-family: var(--font-heading);
+
+  font-size: 13px;
+
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.feature-link {
+  display: inline-block;
+
+  color: var(--cyan);
+
+  font-size: 9px;
+  letter-spacing: 1px;
+
+  margin-top: 20px;
+}
+
+
+/* =========================================
+   ABOUT SECTION
+   ========================================= */
+
+.about {
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 380px;
+
+  background: linear-gradient(
+    110deg,
+    #0d1730,
+    #080b18
+  );
+}
+
+.about-mark {
+  position: absolute;
+
+  right: 8%;
+
+  font-family: var(--font-heading);
+  font-size: clamp(120px, 25vw, 280px);
+  font-weight: 800;
+
+  color: rgba(86, 228, 255, 0.035);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-content {
+  max-width: 600px;
+
+  position: relative;
+  z-index: 1;
+}
+
+.about-content > p:not(.section-tag) {
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.9;
+
+  margin: 18px 0 25px;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+  min-height: 95px;
+
+  padding: 25px 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  flex-wrap: wrap;
+
+  background: #070b12;
+
+  border-top: 1px solid var(--border);
+}
+
+footer p,
+.footer-status {
+  color: #68738e;
+
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.footer-status {
+  color: var(--cyan);
+}
+
+
+/* =========================================
+   LOGIN / REGISTRATION MODAL
+   ========================================= */
+
+.modal {
+  display: none;
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 200;
+
+  background: rgba(0, 0, 0, 0.8);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-panel {
+  position: relative;
+
+  width: 100%;
+  max-width: 420px;
+
+  padding: 48px 30px;
+
+  background: #10182e;
+
+  border: 1px solid var(--border);
+
+  text-align: center;
+
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+
+  animation: modalAppear 0.3s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel h2 {
+  font-family: var(--font-heading);
+
+  font-size: 20px;
+
+  margin-bottom: 18px;
+}
+
+.modal-panel > p:not(.section-tag) {
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  margin-bottom: 25px;
+}
+
+.modal-close {
+  position: absolute;
+
+  right: 15px;
+  top: 10px;
+
+  color: white;
+
+  background: none;
+  border: none;
+
+  font-size: 28px;
+
+  transition: 0.2s ease;
+}
+
+.modal-close:hover {
+  color: var(--cyan);
+  transform: rotate(90deg);
+}
+
+
+/* =========================================
+   LARGE TABLETS AND SMALL LAPTOPS
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .navbar {
+    padding: 0 4%;
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 540px;
+  }
+
+  .hero-content {
+    width: 58%;
+  }
+
+  .hero-character {
+    width: 65%;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
+   TABLETS
+   ========================================= */
+
+@media (max-width: 850px) {
+  .navbar {
+    min-height: 75px;
+
+    flex-wrap: wrap;
+
+    padding: 15px 5%;
+  }
+
+  .nav-links {
+    order: 3;
+
+    width: 100%;
+
+    justify-content: center;
+    flex-wrap: wrap;
+
+    padding: 8px 0 3px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 560px;
+    padding: 65px 5%;
+  }
+
+  .hero-content {
+    width: 62%;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 58px);
+    letter-spacing: -2px;
+  }
+
+  .hero-character {
+    width: 62%;
+  }
+
+  .rimuru-image {
+    width: 100%;
+  }
+
+  .section {
+    padding: 75px 5%;
+  }
+}
+
+
+/* =========================================
+   MOBILE DEVICES
+   ========================================= */
+
+@media (max-width: 650px) {
+  .navbar {
+    min-height: 75px;
+
+    padding: 14px 5%;
+
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .login-btn,
+  .join-btn {
+    padding: 9px 12px;
+    font-size: 9px;
+  }
+
+  .nav-links {
+    order: 3;
+
+    width: 100%;
+
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 13px 20px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 650px;
+
+    padding: 48px 6% 35px;
+
+    align-items: flex-start;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+
+    max-width: 280px;
+  }
+
+  .hero h1 {
+    font-size: clamp(37px, 10vw, 55px);
+    letter-spacing: -2px;
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    font-size: 12px;
+    line-height: 1.8;
+
+    max-width: 100%;
+  }
+
+  .hero-buttons {
+    gap: 10px;
+    margin-top: 23px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    padding: 13px 15px;
+    font-size: 9px;
+  }
+
+  .hero-character {
+    width: 100%;
+    height: 55%;
+
+    top: auto;
+    bottom: 0;
+
+    opacity: 0.55;
+  }
+
+  .character-background {
+    object-position: center;
+  }
+
+  .character-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 12, 17, 0.65),
+      rgba(7, 12, 17, 0.08) 55%,
+      transparent
+    );
+  }
+
+  .rimuru-image {
+    width: 100%;
+    height: 100%;
+    top: 5px;
+  }
+
+  .character-caption {
+    display: none;
+  }
+
+  .section {
+    padding: 65px 6%;
+  }
+
+  .section-heading {
+    margin-bottom: 35px;
+  }
+
+  .section-heading h2,
+  .about h2 {
+    font-size: clamp(20px, 6vw, 29px);
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .feature-card {
+    min-height: 205px;
+  }
+
+  .about {
+    min-height: 350px;
+  }
+
+  .about-mark {
+    right: -10%;
+    font-size: 150px;
+  }
+
+  .about-content > p:not(.section-tag) {
+    font-size: 12px;
+  }
+
+  footer {
+    padding: 30px 6%;
+
+    justify-content: center;
+    text-align: center;
+
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+
+/* =========================================
+   SMALL PHONES
+   ========================================= */
+
+@media (max-width: 400px) {
+  .navbar {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .login-btn,
+  .join-btn {
+    padding: 8px 9px;
+    font-size: 8px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 630px;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero-buttons {
+    align-items: stretch;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    padding: 12px 11px;
+    font-size: 8px;
+  }
+
+  .hero-character {
+    height: 50%;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* HERO CONTENT POSITION ADJUSTMENT */
+@media (min-width: 769px) {
+    .hero-content {
+        transform: translateY(-35px);
+    }
+}
+
+
+/* =========================================
+   HERO TEXT + ARTWORK ALIGNMENT
+   ========================================= */
+
+@media (min-width: 769px) {
+
+    .hero-content {
+        transform: translateY(-12px) !important;
+    }
+
+    .hero-character {
+        top: -12px;
+        height: calc(100% + 12px);
+    }
+
+}
+
+
+
+/* =========================================
+   ROYALTY'S EMPIRE ï¿½ FINAL DESKTOP HERO
+   ========================================= */
+
+@media (min-width: 769px) {
+
+    .hero {
+        min-height: 700px;
+        box-sizing: border-box;
+
+        display: flex;
+        align-items: flex-start;
+
+        padding: 12px 6% 45px;
+    }
+
+    .hero-content {
+        width: 54%;
+        max-width: 760px;
+
+        margin-top: 0;
+        transform: none !important;
+
+        position: relative;
+        z-index: 4;
+    }
+
+    .hero-character {
+        top: 0;
+        right: 0;
+
+        width: 68%;
+        height: 100%;
+
+        transform: none;
+    }
+
+    .rimuru-image {
+        width: 100%;
+        height: 100%;
+
+        top: 0;
+
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+}
+
+
+/* =========================================
+   HERO ALIGNMENT ï¿½ REFERENCE MATCH
+   ========================================= */
+
+@media (min-width: 769px) {
+
+    .hero-content {
+        transform: translateY(-120px) !important;
+    }
+
+    .rimuru-image {
+        top: 0;
+        height: calc(100% + 120px);
+        width: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+}
+
+
+/* =========================================
+   HERO ï¿½ CORRECTED POSITION AND SCALE
+   ========================================= */
+
+@media (min-width: 769px) {
+
+    .hero-content {
+        transform: translateY(0) !important;
+    }
+
+    .hero-character {
+        top: 0;
+        height: 100%;
+    }
+
+    .rimuru-image {
+        top: 0;
+        height: 100%;
+        width: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+}
+
+
+/* HERO CONTENT ï¿½ LOWER POSITION */
+@media (min-width: 769px) {
+    .hero-content {
+        transform: translateY(40px) !important;
+    }
+}
+
+
+/* =========================================
+   FINAL HERO HEIGHT ï¿½ END AT BUTTON
+   ========================================= */
+
+@media (min-width: 769px) {
+
+    .hero {
+        height: auto !important;
+        min-height: 0 !important;
+
+        display: flex;
+        align-items: flex-start;
+
+        padding: 12px 6% 0 !important;
+
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 4;
+
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    .hero-character {
+        position: absolute;
+
+        top: 0 !important;
+        right: 0;
+        bottom: 0;
+
+        height: 100% !important;
+        width: 68%;
+
+        transform: none !important;
+    }
+
+    .rimuru-image {
+        position: relative;
+
+        top: 0 !important;
+
+        width: 100% !important;
+        height: 100% !important;
+
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+}
+
+
+/* SMALL HERO DOWNWARD ADJUSTMENT */
+@media (min-width: 769px) {
+    .hero {
+        padding-top: 27px !important;
+    }
+}
+
+
+/* RIMURU IMAGE VERTICAL POSITION */
+@media (min-width: 769px) {
+    .rimuru-image {
+        top: 15px !important;
+    }
+}
+
+
+/* HERO HEIGHT ï¿½ SLIGHT INCREASE */
+@media (min-width: 769px) {
+    .hero {
+        padding-bottom: 35px !important;
+    }
+}
+
+
+/* HERO HEIGHT ï¿½ SLIGHT INCREASE */
+@media (min-width: 769px) {
+    .hero {
+        padding-bottom: 35px !important;
+    }
+}
+
+
+/* =========================================
+   ROYALTY'S EMPIRE ï¿½ FULL SCREEN HERO
+   ========================================= */
+
+@media (min-width: 769px) {
+
+    .hero {
+        height: auto !important;
+        min-height: calc(100vh - 95px) !important;
+
+        display: flex;
+        align-items: center;
+
+        padding: 65px 6% 55px !important;
+
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 4;
+
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    .hero-character {
+        position: absolute;
+        top: 0 !important;
+        right: 0;
+        bottom: 0;
+
+        height: 100% !important;
+        width: 68%;
+
+        transform: none !important;
+    }
+
+    .rimuru-image {
+        position: relative;
+
+        top: 15px !important;
+
+        width: 100% !important;
+        height: 100% !important;
+
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+}
+
+/* ROYALTY'S EMPIRE â€” BRAND EMBLEM */
+
+.navbar .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar .logo-mark {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.65));
+}
+
+/* ROYALTY'S EMPIRE — CLEAN NAVBAR BRANDING */
+
+.navbar .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    overflow: visible;
+}
+
+.navbar .logo-mark {
+    width: 76px !important;
+    height: 76px !important;
+    min-width: 76px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+    transform: none;
+    filter: drop-shadow(0 0 7px rgba(0, 153, 255, 0.45));
+}
+
+.navbar .logo-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    color: #f4f4f7;
+}
+
+.navbar .logo-highlight {
+    color: #20bfff;
+}
+
+
+/* BRING LOGO AND WORDMARK CLOSER */
+.navbar .logo {
+    gap: 5px !important;
+}
+
+
+/* LOGO AND WORDMARK — TIGHT ALIGNMENT */
+.navbar .logo {
+    gap: 1px !important;
+}
+
+
+/* LOGO AND WORDMARK — ZERO GAP */
+.navbar .logo {
+    gap: 0 !important;
+}
+
+
+/* =========================================
+   GREAT PIRATE ERA INTRODUCTION
+   ========================================= */
+
+.pirate-intro {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 8% !important;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(13, 92, 139, 0.20), transparent 65%),
+        linear-gradient(180deg, #080e18 0%, #050910 100%);
+    border-top: 1px solid rgba(201, 164, 92, 0.16);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.16);
+}
+
+.pirate-intro-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1050px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pirate-intro-tag {
+    margin-bottom: 22px;
+    color: #d5ad62;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.pirate-intro-inner h2 {
+    margin: 0 auto 28px;
+    color: #f4f4f7;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(27px, 4vw, 48px);
+    line-height: 1.35;
+    letter-spacing: 1px;
+}
+
+.pirate-intro-inner h2 span {
+    display: block;
+    color: #d5ad62;
+}
+
+.pirate-intro-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 30px auto;
+    color: #d5ad62;
+}
+
+.pirate-intro-divider::before,
+.pirate-intro-divider::after {
+    content: "";
+    width: 85px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d5ad62);
+}
+
+.pirate-intro-divider::after {
+    transform: rotate(180deg);
+}
+
+.pirate-intro-divider span {
+    font-size: 20px;
+}
+
+.pirate-intro-story {
+    max-width: 900px;
+    margin: 0 auto 24px;
+    color: #b9c3d0;
+    font-size: 16px;
+    line-height: 2;
+    letter-spacing: 0.15px;
+}
+
+.pirate-intro-closing {
+    margin-top: 38px;
+    color: #d5ad62;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 768px) {
+    .pirate-intro {
+        padding: 70px 7% !important;
+    }
+
+    .pirate-intro-tag {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .pirate-intro-story {
+        font-size: 14px;
+        line-height: 1.9;
+        text-align: left;
+    }
+
+    .pirate-intro-closing {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}
+
+
+/* =========================================
+   PIRATES VS MARINES — FACTION SELECTOR
+   ========================================= */
+
+.factions-section {
+    position: relative;
+    padding: 100px 6%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 15% 50%, rgba(139, 35, 35, 0.13), transparent 45%),
+        radial-gradient(ellipse at 85% 50%, rgba(20, 100, 180, 0.14), transparent 45%),
+        #080b12;
+}
+
+.factions-section .section-heading {
+    margin-bottom: 55px;
+}
+
+.faction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.faction-option {
+    display: block;
+    cursor: pointer;
+    position: relative;
+}
+
+.faction-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.faction-card {
+    min-height: 420px;
+    height: 100%;
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #151923, #0b0e16);
+    transition: 0.3s ease;
+}
+
+.faction-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.pirate-option .faction-card::before {
+    background: radial-gradient(circle at top right, rgba(180, 45, 35, 0.2), transparent 65%);
+}
+
+.marine-option .faction-card::before {
+    background: radial-gradient(circle at top right, rgba(25, 125, 210, 0.2), transparent 65%);
+}
+
+.faction-option:hover .faction-card {
+    transform: translateY(-7px);
+    border-color: rgba(213, 173, 98, 0.55);
+}
+
+.faction-option:hover .faction-card::before,
+.faction-option input:checked + .faction-card::before {
+    opacity: 1;
+}
+
+.faction-option input:checked + .faction-card {
+    transform: translateY(-7px);
+    border-color: #d5ad62;
+    box-shadow: 0 0 30px rgba(213, 173, 98, 0.16);
+}
+
+.faction-option input:focus-visible + .faction-card {
+    outline: 2px solid #d5ad62;
+    outline-offset: 4px;
+}
+
+.faction-number {
+    position: relative;
+    display: block;
+    color: #d5ad62;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.faction-symbol {
+    position: relative;
+    font-size: 55px;
+    margin-bottom: 18px;
+}
+
+.faction-card h3 {
+    position: relative;
+    margin: 0 0 10px;
+    font-size: 34px;
+    letter-spacing: 5px;
+    color: #f5f5f5;
+}
+
+.pirate-option .faction-card h3 {
+    color: #e7a16b;
+}
+
+.marine-option .faction-card h3 {
+    color: #78bfff;
+}
+
+.faction-motto {
+    position: relative;
+    color: #d5ad62;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.faction-description {
+    position: relative;
+    color: #aeb5c2;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 440px;
+}
+
+.faction-select {
+    position: relative;
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 20px;
+    border: 1px solid rgba(213, 173, 98, 0.5);
+    border-radius: 4px;
+    color: #d5ad62;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: 0.25s ease;
+}
+
+.faction-option input:checked + .faction-card .faction-select {
+    color: #080b12;
+    background: #d5ad62;
+}
+
+.faction-footnote {
+    margin-top: 45px;
+    text-align: center;
+    color: #7e8490;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 768px) {
+    .factions-section {
+        padding: 75px 5%;
+    }
+
+    .faction-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .faction-card {
+        min-height: auto;
+        padding: 28px 24px;
+    }
+
+    .faction-card h3 {
+        font-size: 29px;
+    }
+}
+
+
+/* =========================================
+   ROYALTY'S EMPIRE — MOBILE REFINEMENT
+   ========================================= */
+
+@media (max-width: 650px) {
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        width: 100%;
+        min-height: 68px;
+        padding: 10px 4%;
+        gap: 8px;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+
+    .navbar .logo {
+        min-width: 0;
+        gap: 3px !important;
+        flex-shrink: 1;
+    }
+
+    .navbar .logo-mark {
+        width: 43px !important;
+        height: 43px !important;
+        min-width: 43px !important;
+    }
+
+    .navbar .logo-wordmark {
+        font-size: 13px;
+        letter-spacing: 1px;
+        gap: 3px;
+    }
+
+    .nav-actions {
+        flex-shrink: 0;
+        gap: 6px;
+    }
+
+    .login-btn,
+    .join-btn {
+        min-height: 36px;
+        padding: 8px 10px;
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    /* HERO */
+
+    .hero {
+        width: 100%;
+        height: auto !important;
+        min-height: 790px !important;
+        padding: 42px 6% 250px !important;
+        align-items: flex-start;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+        position: relative;
+        z-index: 5;
+        transform: none !important;
+    }
+
+    .hero h1 {
+        max-width: 100%;
+        font-size: clamp(34px, 9vw, 48px);
+        line-height: 1.17;
+        overflow-wrap: break-word;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        min-height: 45px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 15px;
+        font-size: 10px;
+    }
+
+    .hero-character {
+        width: 100%;
+        height: 42% !important;
+        top: auto !important;
+        bottom: 0 !important;
+        opacity: .48;
+        z-index: 2;
+    }
+
+    .rimuru-image {
+        width: 100%;
+        height: 100%;
+        top: 5px !important;
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+    /* CONTENT SECTIONS */
+
+    .pirate-intro,
+    .factions-section,
+    .features,
+    .about {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .pirate-intro {
+        padding: 65px 6% !important;
+    }
+
+    .pirate-intro-inner h2 {
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.3;
+    }
+
+    .pirate-intro-story {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .factions-section {
+        padding: 65px 5% !important;
+    }
+
+    .faction-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .faction-card {
+        width: 100%;
+        min-height: auto;
+        padding: 27px 22px;
+    }
+
+    .faction-description {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-card {
+        width: 100%;
+    }
+
+    /* GENERAL MOBILE SAFETY */
+
+    img {
+        max-width: 100%;
+    }
+
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    input,
+    button {
+        font-size: 16px;
+    }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .navbar .logo-mark {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+    }
+
+    .navbar .logo-wordmark {
+        font-size: 11px;
+        letter-spacing: .5px;
+    }
+
+    .login-btn,
+    .join-btn {
+        padding: 7px 8px;
+        font-size: 8px;
+    }
+
+    .hero {
+        padding-left: 5% !important;
+        padding-right: 5% !important;
+    }
+
+    .hero h1 {
+        font-size: 33px;
+    }
+}
+

@@ -1,0 +1,374 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+
+  <meta name="description" content="REN EMPIRE â€” The ultimate hub for community bots, anime cards, economy and interactive games.">
+
+  <title>ROYALTY EMPIRE | The Ultimate Anime Community</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+
+  <a href="#home" class="logo">
+    <img
+        src="images/royalty-emblem-blue.png"
+        alt="Royalty's Empire"
+        class="logo-mark"
+    >
+    <span class="logo-wordmark">
+        ROYALTY'S<span class="logo-highlight">EMPIRE</span>
+    </span>
+</a>
+
+    <div class="nav-actions">
+      <button class="login-btn" id="loginButton">
+        Log In
+      </button>
+
+      <button class="join-btn" id="joinButton">
+        Join Empire
+      </button>
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+      <div class="hero-glow"></div>
+
+      <div class="hero-content">
+
+        <p class="hero-eyebrow">
+          THE GREAT AGE OF PIRATES — THE NEW ERA
+        </p>
+
+        <h1>
+          THE SEAS ARE ENDLESS.
+          <span>YOUR LEGEND BEGINS HERE.</span>
+        </h1>
+
+        <p class="hero-description">
+          The age of pirates has begun. Across the four seas, dreams are being chased,
+          legends are being born, and the World Government's secrets remain buried.
+          Beyond the Red Line lies the Grand Line — an ocean where only the bold dare to sail.
+
+          <br><br>
+
+          Welcome to <strong>ROYALTY'S EMPIRE</strong>, a One Piece-inspired roleplay adventure.
+          Become a pirate, marine, revolutionary, or bounty hunter. Build your crew,
+          discover mysterious islands, forge alliances, and pursue the greatest treasure
+          in history.
+
+          <br><br>
+
+          Your journey begins here. Your choices will shape your legend.
+          Will you conquer the seas, protect the world, or turn it upside down?
+        </p>
+
+        <div class="hero-buttons">
+
+          <button class="primary-btn" id="heroJoinButton">
+            SET SAIL <span>↗</span>
+          </button>
+
+          <a href="#features" class="secondary-btn">
+            EXPLORE THE WORLD
+          </a>
+
+        </div>
+
+      </div>
+<!-- ANIME ARTWORK -->
+      <div class="hero-character">
+
+        <img
+          src="images/rimuru-background.jpg"
+          alt=""
+          class="character-background"
+          aria-hidden="true"
+        >
+
+        <div class="character-shade"></div>
+
+        <div class="character-aura"></div>
+
+        <img
+          src="images/rimuru.png"
+          alt="Rimuru Tempest, mascot of REN EMPIRE"
+          class="rimuru-image"
+        >
+
+        <div class="character-caption">
+          REN EMPIRE / MAIN MASCOT
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- GREAT PIRATE ERA INTRODUCTION -->
+    <section class="pirate-intro section" id="great-pirate-era">
+      <div class="pirate-intro-inner">
+        <p class="pirate-intro-tag">THE GREAT PIRATE ERA</p>
+
+        <h2>
+          THE WORLD HAS CHANGED.
+          <span>THE SEAS BELONG TO DREAMERS.</span>
+        </h2>
+
+        <div class="pirate-intro-divider"><span>✦</span></div>
+
+        <p class="pirate-intro-story">
+          The world is living through the Great Pirate Era — an age ignited by
+          the final words of the Pirate King. His death sent a wave of ambition
+          across the oceans, inspiring countless dreamers to set sail in search
+          of the legendary treasure known as the One Piece. Yet beyond the
+          freedom, adventure and rising legends lies a hidden history the
+          World Government would rather keep buried.
+        </p>
+
+        <p class="pirate-intro-story">
+          Your story begins here, on this website. Create your character,
+          choose your path and discover the world waiting beyond the horizon.
+          Then take your adventure further — work, hunt, travel, battle and
+          test your luck alongside other players. The real-time gameplay
+          unfolds in our WhatsApp community, where every player becomes
+          part of the same living world.
+        </p>
+
+        <p class="pirate-intro-closing">
+          YOUR DREAM. YOUR CREW. YOUR LEGEND.
+        </p>
+      </div>
+    </section>
+
+
+
+    <!-- CHOOSE YOUR FACTION -->
+    <section class="factions-section section" id="factions">
+
+      <div class="section-heading">
+        <p class="section-tag">CHOOSE YOUR DESTINY</p>
+        <h2>
+          TWO PATHS.
+          <span>ONE SEA.</span>
+        </h2>
+        <p>Choose one. Live with it. Your decision shapes your journey.</p>
+      </div>
+
+      <div class="faction-grid">
+
+        <label class="faction-option pirate-option">
+          <input type="radio" name="empireFaction" value="pirate">
+
+          <div class="faction-card">
+            <span class="faction-number">01 / THE OUTLAWS</span>
+            <div class="faction-symbol">☠</div>
+            <h3>PIRATES</h3>
+            <p class="faction-motto">FREEDOM HAS NO HORIZON.</p>
+            <p class="faction-description">
+              The sea belongs to those brave enough to claim it.
+              Set your own course, assemble your crew, explore unknown
+              islands, challenge powerful enemies and chase the legendary
+              treasure that could change the world.
+            </p>
+            <span class="faction-select">SELECT PIRATES</span>
+          </div>
+        </label>
+
+        <label class="faction-option marine-option">
+          <input type="radio" name="empireFaction" value="marine">
+
+          <div class="faction-card">
+            <span class="faction-number">02 / THE NAVY</span>
+            <div class="faction-symbol">⚓</div>
+            <h3>MARINES</h3>
+            <p class="faction-motto">JUSTICE MUST PREVAIL.</p>
+            <p class="faction-description">
+              Stand beneath the banner of the Marines.
+              Protect the seas, pursue notorious pirates, rise through
+              the ranks and decide what justice means in a world
+              where truth and power do not always agree.
+            </p>
+            <span class="faction-select">SELECT MARINES</span>
+          </div>
+        </label>
+
+      </div>
+
+      <p class="faction-footnote">
+        ONE CHOICE. A LIFETIME OF CONSEQUENCES.
+      </p>
+
+    </section>
+    
+    <!-- FEATURES -->
+    <section class="features section" id="features">
+
+      <div class="section-heading">
+
+        <p class="section-tag">DISCOVER THE EMPIRE</p>
+
+        <h2>
+          ONE WORLD.
+          <span>ENDLESS POSSIBILITIES.</span>
+        </h2>
+
+        <p>
+          Everything you need to experience the community.
+        </p>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+        
+<a href="economy.html" class="feature-card">
+  <div class="feature-icon">â—ˆ</div>
+  <span class="feature-number">01</span>
+  <h3>ECONOMY</h3>
+  <p>
+    Build your fortune, earn rewards and rise through the ranks.
+  </p>
+  <span class="feature-link">ENTER ECONOMY â†—</span>
+</a>
+
+
+        <a href="cards.html" class="feature-card card-feature">
+  <div class="feature-icon">âœ§</div>
+  <span class="feature-number">02</span>
+  <h3>ANIME CARDS</h3>
+  <p>
+    Discover rare characters and build your ultimate collection.
+  </p>
+  <span class="feature-link">EXPLORE CARDS â†—</span>
+</a>
+
+        <article class="feature-card">
+          <div class="feature-icon">âš”</div>
+          <span class="feature-number">03</span>
+          <h3>GAMES</h3>
+          <p>
+            Challenge yourself with interactive games and community battles.
+          </p>
+          <span class="feature-link">COMING SOON â†—</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">â™™</div>
+          <span class="feature-number">04</span>
+          <h3>COMMUNITY</h3>
+          <p>
+            Connect with members and build your identity in the Empire.
+          </p>
+          <span class="feature-link">COMING SOON â†—</span>
+        </article>
+
+      </div>
+
+    </section>
+<!-- ABOUT -->
+    <section class="about section" id="about">
+
+      <div class="about-mark">REN</div>
+
+      <div class="about-content">
+
+        <p class="section-tag">MORE THAN A COMMUNITY</p>
+
+        <h2>
+          WELCOME TO
+          <span>YOUR EMPIRE.</span>
+        </h2>
+
+        <p>
+          REN EMPIRE brings anime fans together through community bots,
+          collectible characters, games and shared experiences.
+          Your journey starts here.
+        </p>
+
+        <button class="primary-btn" id="aboutJoinButton">
+          BECOME A MEMBER â†—
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a href="#home" class="logo">
+      <span>REN<span class="logo-highlight">.</span></span>
+    </a>
+
+    <p>Â© 2026 REN EMPIRE. BUILT FOR THE COMMUNITY.</p>
+
+    <span class="footer-status">THE EMPIRE IS RISING.</span>
+
+  </footer>
+
+
+  <!-- LOGIN / REGISTRATION MODAL -->
+  <div class="modal" id="authModal">
+
+    <div class="modal-panel">
+
+      <button
+        class="modal-close"
+        id="closeModal"
+        aria-label="Close"
+      >
+        Ã—
+      </button>
+
+      <p class="section-tag">YOUR JOURNEY STARTS HERE</p>
+
+      <h2 id="modalTitle">JOIN THE EMPIRE</h2>
+
+      <p id="modalMessage">
+        Member registration will be available when the secure account
+        system is connected.
+      </p>
+
+      <button class="primary-btn" id="modalOkay">
+        UNDERSTOOD
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html>
+
+
+
+

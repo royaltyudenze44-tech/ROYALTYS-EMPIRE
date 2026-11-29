@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Up Your Profile | REN EMPIRE</title>
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #050914;
+      color: #eef5ff;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    .setup-container {
+      width: min(680px, 92%);
+      margin: 55px auto;
+      padding: 32px;
+      border: 1px solid rgba(70, 170, 255, .25);
+      border-radius: 20px;
+      background: rgba(10, 22, 42, .95);
+      box-shadow: 0 0 45px rgba(0, 125, 255, .12);
+    }
+
+    .brand {
+      color: #55c8ff;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 5px;
+      font-weight: 800;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: clamp(25px, 5vw, 34px);
+    }
+
+    .intro {
+      color: #9eafc8;
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .upload-section {
+      margin: 22px 0;
+    }
+
+    .upload-section label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .upload-section input {
+      width: 100%;
+      padding: 14px;
+      color: #c8d8ee;
+      background: #081326;
+      border: 1px solid #244568;
+      border-radius: 10px;
+    }
+
+    .hint {
+      color: #8295b1;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .preview {
+      display: none;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      margin-top: 14px;
+      border-radius: 12px;
+      border: 1px solid #28649a;
+    }
+
+    .avatar-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .setup-message {
+      display: none;
+      padding: 12px;
+      margin: 18px 0;
+      border-radius: 9px;
+      text-align: center;
+      background: rgba(255, 70, 70, .1);
+      color: #ffaaaa;
+    }
+
+    .setup-message.show {
+      display: block;
+    }
+
+    .setup-message.success {
+      background: rgba(40, 220, 140, .1);
+      color: #73f0b5;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .actions button {
+      flex: 1;
+      min-width: 150px;
+      padding: 15px;
+      border: 0;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .save-button {
+      color: #04101e;
+      background: linear-gradient(110deg, #36c8ff, #6885ff);
+    }
+
+    .skip-button {
+      color: #d5e6ff;
+      background: #172a43;
+      border: 1px solid #34516f !important;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 500px) {
+      .setup-container {
+        padding: 22px 17px;
+        margin: 25px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="setup-container">
+    <div class="brand">REN EMPIRE</div>
+
+    <h1>CREATE YOUR IDENTITY</h1>
+
+    <p class="intro">
+      Welcome to the Empire! Personalise your member profile
+      with an avatar and cover image. You can also do this later.
+    </p>
+
+    <form id="profileSetupForm" enctype="multipart/form-data">
+
+      <div class="upload-section">
+        <label for="profilePicture">Profile Picture</label>
+        <input
+          type="file"
+          id="profilePicture"
+          name="profilePicture"
+          accept="image/jpeg,image/png,image/webp"
+        >
+        <p class="hint">JPG, PNG or WEBP. Maximum size: 3MB.</p>
+        <img id="picturePreview" class="preview avatar-preview" alt="Profile picture preview">
+      </div>
+
+      <div class="upload-section">
+        <label for="profileCover">Profile Cover</label>
+        <input
+          type="file"
+          id="profileCover"
+          name="profileCover"
+          accept="image/jpeg,image/png,image/webp"
+        >
+        <p class="hint">JPG, PNG or WEBP. Maximum size: 3MB.</p>
+        <img id="coverPreview" class="preview" alt="Cover image preview">
+      </div>
+
+      <div id="setupMessage" class="setup-message"></div>
+
+      <div class="actions">
+        <button type="submit" class="save-button" id="saveButton">
+          SAVE PROFILE
+        </button>
+
+        <button type="button" class="skip-button" id="skipButton">
+          SKIP FOR NOW
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("profileSetupForm");
+    const pictureInput = document.getElementById("profilePicture");
+    const coverInput = document.getElementById("profileCover");
+    const picturePreview = document.getElementById("picturePreview");
+    const coverPreview = document.getElementById("coverPreview");
+    const message = document.getElementById("setupMessage");
+    const saveButton = document.getElementById("saveButton");
+    const skipButton = document.getElementById("skipButton");
+
+    function showMessage(text, type = "error") {
+      message.textContent = text;
+      message.className = `setup-message show ${type}`;
+    }
+
+    function previewImage(input, preview) {
+      const file = input.files[0];
+
+      if (!file) {
+        preview.removeAttribute("src");
+        preview.style.display = "none";
+        return;
+      }
+
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        input.value = "";
+        showMessage("Please choose a JPG, PNG or WEBP image.");
+        return;
+      }
+
+      if (file.size > 3 * 1024 * 1024) {
+        input.value = "";
+        showMessage("Each image must be 3MB or smaller.");
+        return;
+      }
+
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+    }
+
+    pictureInput.addEventListener("change", () => {
+      previewImage(pictureInput, picturePreview);
+    });
+
+    coverInput.addEventListener("change", () => {
+      previewImage(coverInput, coverPreview);
+    });
+
+    skipButton.addEventListener("click", () => {
+      window.location.href = "/dashboard.html";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.className = "setup-message";
+
+      if (!pictureInput.files.length && !coverInput.files.length) {
+        showMessage("Choose at least one image, or skip for now.");
+        return;
+      }
+
+      const formData = new FormData(form);
+
+      saveButton.disabled = true;
+      skipButton.disabled = true;
+      saveButton.textContent = "SAVING...";
+
+      try {
+        const response = await fetch("/api/profile-setup", {
+          method: "POST",
+          credentials: "same-origin",
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          showMessage(data.message || "Could not save your profile.");
+          return;
+        }
+
+        showMessage("Your profile has been saved!", "success");
+
+        setTimeout(() => {
+          window.location.href = "/dashboard.html";
+        }, 900);
+
+      } catch (error) {
+        console.error("Profile setup error:", error);
+        showMessage("Unable to connect to the server. Please try again.");
+      } finally {
+        saveButton.disabled = false;
+        skipButton.disabled = false;
+        saveButton.textContent = "SAVE PROFILE";
+      }
+    });
+  </script>
+</body>
+</html>
